@@ -10,8 +10,8 @@ THEMES = {
 }
 def inline(s):
     s=html.escape(s.strip())
-    s=re.sub(r"\\*\\*(.+?)\\*\\*",r"<strong>\\1</strong>",s)
-    s=re.sub(r"(?<!\\*)\\*(?!\\*)(.+?)(?<!\\*)\\*(?!\\*)",r"<em>\\1</em>",s)
+    s=re.sub(r"\*\*(.+?)\*\*",r"<strong>\1</strong>",s)
+    s=re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)",r"<em>\1</em>",s)
     return s
 def render(md, theme):
     t=THEMES.get(theme,THEMES["clean"]); out=[]
@@ -35,7 +35,7 @@ def render(md, theme):
             lis="".join(f'<li style="margin:0 0 9px;line-height:1.8;">{inline(x)}</li>' for x in items)
             out.append(f'<ul style="padding-left:1.3em;margin:0 0 20px;">{lis}</ul>'); continue
         out.append(f'<p style="{t["p"]}">{inline(line)}</p>')
-    return '<section style="font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;">\\n'+"\\n".join(out)+"\\n</section>"
+    return '<section style="font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;">\n'+"\n".join(out)+"\n</section>"
 if __name__=="__main__":
     if len(sys.argv)<3: sys.exit("用法: python md2wechat_html.py article.md preview.html [clean|editorial|minimal]")
     src=Path(sys.argv[1]); dst=Path(sys.argv[2]); theme=sys.argv[3] if len(sys.argv)>3 else "clean"
