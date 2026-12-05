@@ -24,6 +24,6 @@ def main():
     for r in rows:
         lines.append(f"- {r.get('date','')} | {r.get('account','')} | {r.get('platform','')} | {r.get('topic','')} | 阅读 {r.get('reads','')} | 互动 {r.get('likes','')}/{r.get('comments','')}/{r.get('shares','')}")
     lines += ["","## 建议复盘问题","- 哪些主题的阅读完成度、互动和关注转化更好？","- 是否存在投流、发布时间、账号体量或节假日等外部因素？","- 下一轮只改变一个关键变量，并提前设定成功指标与停止条件。"]
-    dst.write_text("\\n".join(lines)+"\\n",encoding="utf-8")
+    dst.write_text("\n".join(lines)+"\n",encoding="utf-8")
     print(f"报告已生成：{dst}")
 if __name__=="__main__": main()
